@@ -9,7 +9,11 @@ import {
 } from "~/lib/utils/ticker-util";
 import { Items } from "~/pages/api/getItems";
 
-export default function SelectorSection({ items }: { items: Items }) {
+interface SelectorSectionProps {
+  items: Items;
+}
+
+export default function SelectorSection({ items }: SelectorSectionProps) {
   const [selectedItem, setSelectedItem] = useState<SelectedItem | null>(null);
   const [inputValue, setInputValue] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Header() {
   return (
-    <header className="w-full bg-gradient-to-r from-[#2e026d] to-[#15162c] backdrop-blur-md">
+    <header className="flex w-full items-center justify-between bg-gradient-to-r from-[#2e026d] to-[#15162c] backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-4">
         <Image
           src="/favicon.ico"

@@ -2,10 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 
 const schema = z.object({
-  crypto: z
-    .string()
-    .transform((val) => val === "true")
-    .optional(),
+  crypto: z.enum(["ALL", "CRYPTO", "NONE_CRYPTO"]),
 });
 
 export type Items = typeof items;
@@ -36,11 +33,11 @@ const items = {
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     const { crypto } = schema.parse(req.query);
-    if (crypto) {
+    if (crypto === "CRYPTO") {
       res.status(200).json({
         items: Object.values(items).filter((item) => item.crypto),
       });
-    } else if (crypto === false) {
+    } else if (crypto === "NONE_CRYPTO") {
       res
         .status(200)
         .json({ items: Object.values(items).filter((item) => !item.crypto) });
