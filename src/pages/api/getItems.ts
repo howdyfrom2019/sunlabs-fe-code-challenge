@@ -2,7 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 
 const schema = z.object({
-  crypto: z.enum(["ALL", "CRYPTO", "NONE_CRYPTO"]),
+  filter: z.enum(["ALL", "CRYPTO", "FIAT"]),
 });
 
 export type Items = typeof items;
@@ -32,12 +32,12 @@ const items = {
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
-    const { crypto } = schema.parse(req.query);
-    if (crypto === "CRYPTO") {
+    const { filter } = schema.parse(req.query);
+    if (filter === "CRYPTO") {
       res.status(200).json({
         items: Object.values(items).filter((item) => item.crypto),
       });
-    } else if (crypto === "NONE_CRYPTO") {
+    } else if (filter === "FIAT") {
       res
         .status(200)
         .json({ items: Object.values(items).filter((item) => !item.crypto) });

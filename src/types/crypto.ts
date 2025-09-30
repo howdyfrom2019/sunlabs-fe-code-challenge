@@ -1,7 +1,7 @@
 export enum CryptoFilterEnum {
   ALL = "ALL",
   CRYPTO = "CRYPTO",
-  NONE_CRYPTO = "NONE_CRYPTO",
+  FIAT = "FIAT",
 }
 
 export type CryptoFilter = keyof typeof CryptoFilterEnum;

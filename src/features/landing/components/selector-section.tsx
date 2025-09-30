@@ -57,52 +57,52 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
             <div className="rounded-lg border border-gray-200 p-3">
               <h4 className="mb-2 font-bold text-gray-600">Selected Item</h4>
               <div className="space-y-1">
-                <p className="text-sm text-gray-800">
+                <div className="text-sm text-gray-800">
                   <span className="font-medium">Label:</span>{" "}
                   {selectedItem?.label ?? "N/A"}
-                </p>
-                <p className="text-sm text-gray-800">
+                </div>
+                <div className="text-sm text-gray-800">
                   <span className="font-medium">Value:</span>{" "}
                   {selectedItem?.value ?? "N/A"}
-                </p>
-                <p className="text-sm text-gray-800">
+                </div>
+                <div className="text-sm text-gray-800">
                   <span className="font-medium">Ticker:</span>{" "}
                   {selectedItem?.value ?? "N/A"}
-                </p>
-                <p className="text-sm text-gray-800">
+                </div>
+                <div className="text-sm text-gray-800">
                   <span className="font-medium">Symbol:</span>{" "}
                   {selectedItem?.data && "symbol" in selectedItem.data
                     ? String(selectedItem?.data?.symbol)
                     : "N/A"}
-                </p>
+                </div>
                 <p className="text-sm text-gray-800">
                   <span className="font-medium">Crypto:</span>{" "}
                   {selectedItem?.data?.crypto ? "Yes" : "No"}
                 </p>
-                <p className="text-sm text-gray-800">
+                <div className="text-sm text-gray-800">
                   <span className="font-medium">Last:</span>{" "}
                   {selectedItem?.data &&
                   "last" in selectedItem.data &&
                   selectedItem.data.last
                     ? "Yes"
                     : "No"}
-                </p>
+                </div>
               </div>
             </div>
 
             {/* Input Value */}
             <div className="rounded-lg border border-gray-200 p-3">
               <h4 className="mb-2 font-bold text-gray-600">Input Value</h4>
-              <p className="text-sm text-gray-800">
+              <div className="flex items-center gap-1 text-sm text-gray-800">
                 <span className="font-medium">Current input:</span> "
                 {inputValue || "Empty"}"
-              </p>
+              </div>
             </div>
 
             {/* Dropdown State */}
             <div className="rounded-lg border border-gray-200 p-3">
               <h4 className="mb-2 font-bold text-gray-600">Dropdown State</h4>
-              <p className="text-sm text-gray-800">
+              <div className="flex items-center gap-1 text-sm text-gray-800">
                 <span className="font-medium">Is open:</span>
                 <span
                   className={`ml-2 rounded px-2 py-1 text-xs font-medium ${
@@ -113,23 +113,25 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
                 >
                   {isDropdownOpen ? "Open" : "Closed"}
                 </span>
-              </p>
+              </div>
             </div>
 
             {/* Filtered Options Count */}
             <div className="rounded-lg border border-gray-200 p-3">
               <h4 className="mb-2 font-bold text-gray-600">Filtered Options</h4>
-              <p className="text-sm text-gray-800">
+              <div className="flex items-center gap-1 text-sm text-gray-800">
                 <span className="font-medium">Available options:</span>{" "}
-                {
-                  options.filter((option) =>
-                    option.label
-                      .toLowerCase()
-                      .includes(inputValue.toLowerCase())
-                  ).length
-                }{" "}
-                / {options.length}
-              </p>
+                <p>
+                  {
+                    options.filter((option) =>
+                      option.label
+                        .toLowerCase()
+                        .includes(inputValue.toLowerCase())
+                    ).length
+                  }{" "}
+                  / {options.length}
+                </p>
+              </div>
             </div>
           </div>
         </div>

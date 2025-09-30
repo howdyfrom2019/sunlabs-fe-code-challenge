@@ -5,12 +5,12 @@ import { CryptoFilterEnum } from "~/types/crypto";
 
 export default function FilterTab() {
   const router = useRouter();
-  const cryptoFilter = router.query.crypto;
+  const cryptoFilter = router.query.filter;
 
   return (
-    <div className="mt-4 flex items-center justify-center gap-3">
+    <div className="my-4 flex items-center justify-center gap-3">
       <Link
-        href={`/?crypto=${CryptoFilterEnum.ALL}`}
+        href={`/?filter=${CryptoFilterEnum.ALL}`}
         className={cn([
           "p-2 px-4 text-white/30",
           (cryptoFilter === CryptoFilterEnum.ALL ||
@@ -21,7 +21,7 @@ export default function FilterTab() {
         All
       </Link>
       <Link
-        href={`/?crypto=${CryptoFilterEnum.CRYPTO}`}
+        href={`/?filter=${CryptoFilterEnum.CRYPTO}`}
         className={cn([
           "p-2 px-4 text-white/30",
           cryptoFilter === CryptoFilterEnum.CRYPTO && "text-white",
@@ -30,13 +30,13 @@ export default function FilterTab() {
         Crypto
       </Link>
       <Link
-        href={`/?crypto=${CryptoFilterEnum.NONE_CRYPTO}`}
+        href={`/?filter=${CryptoFilterEnum.FIAT}`}
         className={cn([
           "p-2 px-4 text-white/30",
-          cryptoFilter === CryptoFilterEnum.NONE_CRYPTO && "text-white",
+          cryptoFilter === CryptoFilterEnum.FIAT && "text-white",
         ])}
       >
-        None Crypto
+        Non-Crypto
       </Link>
     </div>
   );

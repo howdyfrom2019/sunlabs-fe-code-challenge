@@ -29,9 +29,9 @@ This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3
    - Dropdown open/close state
    - Filtered options count
 7. **Query Parameter Support** - Filter currencies by crypto/non-crypto using URL parameters:
-   - `?crypto=true` - Show only crypto currencies
-   - `?crypto=false` - Show only non-crypto currencies
-   - No parameter - Show all currencies
+   - `?filter=CRYPTO` - Show only crypto currencies
+   - `?filter=FIAT` - Show only non-crypto currencies
+   - No parameter(or other value) - Show all currencies
 
 ### 🎨 Design Features
 
@@ -69,8 +69,8 @@ This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3
 
 ### Filter by Currency Type
 
-- Add `?crypto=true` to the URL to show only crypto currencies
-- Add `?crypto=false` to the URL to show only traditional currencies
+- Add `?filter=CRYPTO` to the URL to show only crypto currencies
+- Add `?filter=FIAT` to the URL to show only traditional currencies
 - Remove the parameter to show all currencies
 
 ### Keyboard Shortcuts
@@ -109,8 +109,8 @@ src/
 
 - `GET /api/getItems` - Returns currency data
   - Query parameters:
-    - `crypto=true` - Returns only crypto currencies
-    - `crypto=false` - Returns only non-crypto currencies
+    - `filter=CRYPTO` - Returns only crypto currencies
+    - `filter=FIAT` - Returns only non-crypto currencies
     - No parameter - Returns all currencies
 
 ## Design Reference
