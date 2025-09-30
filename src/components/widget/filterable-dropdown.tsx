@@ -100,7 +100,7 @@ const FilterableDropdown = ({
   };
 
   const scrollToHighlightedIndex = () => {
-    if (!highlightedIndex || !optionRefs.current[highlightedIndex]) return;
+    if (highlightedIndex < 0 || !optionRefs.current[highlightedIndex]) return;
     optionRefs.current[highlightedIndex].scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -108,7 +108,7 @@ const FilterableDropdown = ({
   };
 
   useEffect(() => {
-    if (!highlightedIndex || !optionRefs.current[highlightedIndex]) return;
+    if (highlightedIndex < 0 || !optionRefs.current[highlightedIndex]) return;
     scrollToHighlightedIndex();
   }, [highlightedIndex]);
 
