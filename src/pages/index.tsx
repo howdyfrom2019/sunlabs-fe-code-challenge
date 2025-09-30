@@ -1,17 +1,20 @@
+import nextService from "~/service/client";
 import type { Items } from "./api/getItems";
-import axios from "axios";
-import { useEffect } from "react";
+import FilterableDropdown from "~/components/widget/filterable-dropdown";
 
-export default function Home() {
-  useEffect(() => {
-    axios
-      .get<Items>("http://localhost:3000/api/getItems", {})
-      .then((res) => res.data)
-      .catch((err) => {
-        console.log(err);
-      });
-  }, []);
+export const getServerSideProps = async () => {
+  const { data } = await nextService.get<{ items: Items }>("/api/getItems");
+  return { props: { items: data.items } };
+};
 
+export default function Home({ items }: { items: Items }) {
+  console.log(items);
+  const options = Object.values(items).map((item) => ({
+    label: item.name,
+    value: item.ticker,
+    data: item,
+  }));
+  console.log(options);
   return (
     <>
       <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c]">
@@ -20,11 +23,13 @@ export default function Home() {
             Sunlabs Frontend Interview
           </h1>
           <div className="h-96 w-96 bg-white">
-            {/* 
-            
-            Build Desin here
-
-            */}
+            <FilterableDropdown
+              options={options}
+              selectedItem={null}
+              onSelectedItemChange={() => {}}
+              onInputChange={() => {}}
+              onDropdownOpenChange={() => {}}
+            />
           </div>
         </div>
       </main>
