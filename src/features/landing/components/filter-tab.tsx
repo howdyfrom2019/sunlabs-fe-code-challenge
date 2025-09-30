@@ -8,7 +8,7 @@ export default function FilterTab() {
   const cryptoFilter = router.query.crypto;
 
   return (
-    <div className="mt-4 flex flex-col items-center justify-center gap-3 md:flex-row">
+    <div className="mt-4 flex items-center justify-center gap-3">
       <Link
         href={`/?crypto=${CryptoFilterEnum.ALL}`}
         className={cn([

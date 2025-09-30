@@ -52,12 +52,10 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
             State and Event Results
           </h3>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {/* Selected Item */}
             <div className="rounded-lg border border-gray-200 p-3">
-              <h4 className="mb-2 text-sm font-medium text-gray-600">
-                Selected Item
-              </h4>
+              <h4 className="mb-2 font-bold text-gray-600">Selected Item</h4>
               <div className="space-y-1">
                 <p className="text-sm text-gray-800">
                   <span className="font-medium">Label:</span>{" "}
@@ -94,9 +92,7 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
 
             {/* Input Value */}
             <div className="rounded-lg border border-gray-200 p-3">
-              <h4 className="mb-2 text-sm font-medium text-gray-600">
-                Input Value
-              </h4>
+              <h4 className="mb-2 font-bold text-gray-600">Input Value</h4>
               <p className="text-sm text-gray-800">
                 <span className="font-medium">Current input:</span> "
                 {inputValue || "Empty"}"
@@ -105,9 +101,7 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
 
             {/* Dropdown State */}
             <div className="rounded-lg border border-gray-200 p-3">
-              <h4 className="mb-2 text-sm font-medium text-gray-600">
-                Dropdown State
-              </h4>
+              <h4 className="mb-2 font-bold text-gray-600">Dropdown State</h4>
               <p className="text-sm text-gray-800">
                 <span className="font-medium">Is open:</span>
                 <span
@@ -124,9 +118,7 @@ export default function SelectorSection({ items }: SelectorSectionProps) {
 
             {/* Filtered Options Count */}
             <div className="rounded-lg border border-gray-200 p-3">
-              <h4 className="mb-2 text-sm font-medium text-gray-600">
-                Filtered Options
-              </h4>
+              <h4 className="mb-2 font-bold text-gray-600">Filtered Options</h4>
               <p className="text-sm text-gray-800">
                 <span className="font-medium">Available options:</span>{" "}
                 {
