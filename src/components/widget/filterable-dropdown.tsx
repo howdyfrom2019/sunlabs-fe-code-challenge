@@ -4,28 +4,26 @@ import Dropdown, { Option } from "~/components/ui/dropdown";
 import { Items, TickerKeys } from "~/pages/api/getItems";
 import { Input } from "../ui/input";
 
-type SelectedItem = Option<Omit<Items[TickerKeys], "ticker" | "name">>;
+export type SelectedItem = Option<Omit<Items[TickerKeys], "ticker" | "name">>;
 
 interface Props {
   options: Option<Omit<Items[TickerKeys], "ticker" | "name">>[];
+  inputValue: string;
   selectedItem: SelectedItem | null;
-  onSelectedItemChange?: (item: SelectedItem) => void;
+  onSelectedItemChange?: (item: SelectedItem | null) => void;
   onInputChange?: (value: string) => void;
   onDropdownOpenChange?: (open: boolean) => void;
 }
 
 const FilterableDropdown = ({
   options,
-  selectedItem: initialSelectedItem = null,
+  inputValue,
+  selectedItem = null,
   onSelectedItemChange,
   onInputChange,
   onDropdownOpenChange,
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-  const [selectedItem, setSelectedItem] = useState<SelectedItem | null>(
-    initialSelectedItem
-  );
   const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,23 +38,24 @@ const FilterableDropdown = ({
   );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
+    onInputChange?.(e.target.value);
     setIsOpen(true);
-    setSelectedItem(null);
     setHighlightedIndex(-1);
+    onSelectedItemChange?.(null);
     onInputChange?.(e.target.value);
   };
 
   const handleInputFocus = () => {
     setIsOpen(true);
+    onDropdownOpenChange?.(true);
   };
 
   const handleOptionClick = (option: SelectedItem) => {
-    setSelectedItem(option);
-    setInputValue(option.label);
+    onSelectedItemChange?.(option);
+    onInputChange?.(option.label);
     setIsOpen(false);
     setHighlightedIndex(-1);
-    onSelectedItemChange?.(option);
+    onDropdownOpenChange?.(false);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
